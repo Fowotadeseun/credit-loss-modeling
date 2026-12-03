@@ -77,11 +77,28 @@ Every model under-predicted. The default rate rose from 12.4% in training to 14.
 
 Largest shares of split gain: FICO score (10%), state (8%), annual income (8%), loan purpose (4.5%), loan amount (4%), open-to-buy on bankcards (4%), debt-to-income (3%), accounts opened in the past 24 months (3%).
 
+## Sensitivity: adding LendingClub's own grade and interest rate
+
+The main run withholds the lender's risk assessment. This run adds sub-grade, interest rate and instalment as inputs (55 numeric and 8 categorical fields), with the same splits and a smaller tuning budget (15 gradient boosting trials, 8 transformer trials, five seeds each).
+
+| Model | AUC | KS | Brier | Mean predicted | Actual |
+|---|---|---|---|---|---|
+| Logistic regression | 0.6919 | 0.2798 | 0.1208 | 11.4% | 14.9% |
+| Gradient boosting (5 seeds) | 0.7006 | 0.2885 | 0.1195 | 11.9% | 14.9% |
+| Tabular transformer (5 seeds) | 0.7000 | 0.2917 | 0.1208 | 10.3% | 14.9% |
+| Blend of the two | 0.7023 | 0.2932 | 0.1199 | 11.1% | 14.9% |
+
+- The lender's pricing adds about one AUC point for every model (gradient boosting 0.6909 to 0.7006). Sub-grade and interest rate became the two most important inputs, at 14.5% and 10.3% of split gain.
+- With pricing included, the transformer and gradient boosting cannot be told apart: the difference is -0.0006 with a 95% interval of -0.0014 to +0.0003. The blend again beats gradient boosting alone, by 0.0017 (interval 0.0013 to 0.0021).
+- Calibration got worse, not better. Mean predictions fell to 10% to 12% against an actual 14.9%. The relationship between LendingClub's grades and realized default shifted between the training years and 2015, and the models inherited that shift.
+
+Reproduce with `python src/p1_default.py --spec with_pricing --gbm-trials 15 --ftt-trials 8 --seeds 5` (46 minutes). Numbers are in `results/p1_with_pricing/results.json`.
+
 ## What this shows, and what it does not
 
 - On this tabular credit problem, tuned gradient boosting remains the better single model. The transformer came within 0.0015 AUC, which is close, at far higher training cost and with worse calibration.
 - The two models make partly different errors. Blending them gave a small gain that the bootstrap interval separates from zero.
-- An AUC near 0.69 is normal for LendingClub when the lender's own grade and rate are withheld. A sensitivity run that adds them is reported separately.
+- An AUC near 0.69 is normal for LendingClub when the lender's own grade and rate are withheld. The sensitivity run above adds them back and reaches 0.70.
 - Limits: one lender, one product, one test year. Charged-off against fully paid ignores timing and recovery. The tuning budgets were 40 trials against 20, which favours gradient boosting slightly; the transformer trials were each far more expensive.
 
 ## Reproduce
