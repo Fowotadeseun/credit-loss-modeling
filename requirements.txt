@@ -1,0 +1,9 @@
+torch>=2.4
+numpy
+pandas
+pyarrow
+scikit-learn
+scipy
+lightgbm
+matplotlib
+huggingface_hub

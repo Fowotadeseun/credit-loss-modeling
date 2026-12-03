@@ -1,0 +1,913 @@
+{
+  "data": {
+    "train": {
+      "n": 2337313,
+      "loss_event_rate": 0.0681551843881607,
+      "loss_pct_of_balance": 3.250720500946045
+    },
+    "val": {
+      "n": 491882,
+      "loss_event_rate": 0.08778324723243713,
+      "loss_pct_of_balance": 4.273627758026123
+    },
+    "test": {
+      "n": 1905370,
+      "loss_event_rate": 0.0689907968044281,
+      "loss_pct_of_balance": 2.9251575469970703
+    }
+  },
+  "device": "NVIDIA RTX PRO 4500 Blackwell",
+  "models": {
+    "gbm_static": {
+      "test": {
+        "auc_event": 0.8151299806368763,
+        "ks_event": 0.47870564460754395,
+        "rmse": 0.14403722024969987,
+        "mae": 0.058280195079849134,
+        "spearman": 0.2715365000676929,
+        "loss_captured_top_10pct": 0.4202243983745575,
+        "loss_captured_top_20pct": 0.6369853615760803,
+        "cap_auc": 0.813962996006012,
+        "pred_total_over_actual": 1.2256877514444695,
+        "decile_table": [
+          {
+            "decile": 1,
+            "pred_loss_rate": 0.19306372111106865,
+            "actual_loss_rate": 0.15154914557933807
+          },
+          {
+            "decile": 2,
+            "pred_loss_rate": 0.08415270231355741,
+            "actual_loss_rate": 0.07021022588014603
+          },
+          {
+            "decile": 3,
+            "pred_loss_rate": 0.0469100427709202,
+            "actual_loss_rate": 0.04487583786249161
+          },
+          {
+            "decile": 4,
+            "pred_loss_rate": 0.027646566150874994,
+            "actual_loss_rate": 0.028543991968035698
+          },
+          {
+            "decile": 5,
+            "pred_loss_rate": 0.016458613666126075,
+            "actual_loss_rate": 0.017553510144352913
+          },
+          {
+            "decile": 6,
+            "pred_loss_rate": 0.009608157510217551,
+            "actual_loss_rate": 0.010638115927577019
+          },
+          {
+            "decile": 7,
+            "pred_loss_rate": 0.005299635467996886,
+            "actual_loss_rate": 0.0059246523305773735
+          },
+          {
+            "decile": 8,
+            "pred_loss_rate": 0.002596033886576972,
+            "actual_loss_rate": 0.003019509371370077
+          },
+          {
+            "decile": 9,
+            "pred_loss_rate": 0.0009685226543749355,
+            "actual_loss_rate": 0.000955191149841994
+          },
+          {
+            "decile": 10,
+            "pred_loss_rate": 0.00016084353278449114,
+            "actual_loss_rate": 0.00013664377911482006
+          }
+        ],
+        "by_quarter": {
+          "2007Q3": {
+            "n": 271261,
+            "actual_loss_pct_of_balance": 4.314559459686279,
+            "pred_loss_pct_of_balance": 4.291801022905208,
+            "auc_event": 0.8240026404959342
+          },
+          "2007Q4": {
+            "n": 341378,
+            "actual_loss_pct_of_balance": 4.880175590515137,
+            "pred_loss_pct_of_balance": 4.782296398839868,
+            "auc_event": 0.815790058640193
+          },
+          "2008Q1": {
+            "n": 348500,
+            "actual_loss_pct_of_balance": 3.050180196762085,
+            "pred_loss_pct_of_balance": 3.073068490727517,
+            "auc_event": 0.8270305558976855
+          },
+          "2008Q2": {
+            "n": 400162,
+            "actual_loss_pct_of_balance": 2.036008596420288,
+            "pred_loss_pct_of_balance": 2.6662396881656067,
+            "auc_event": 0.8173286208360969
+          },
+          "2008Q3": {
+            "n": 279777,
+            "actual_loss_pct_of_balance": 2.054140567779541,
+            "pred_loss_pct_of_balance": 3.8268119953934736,
+            "auc_event": 0.7841569132980566
+          },
+          "2008Q4": {
+            "n": 264292,
+            "actual_loss_pct_of_balance": 1.293372392654419,
+            "pred_loss_pct_of_balance": 3.281714231401152,
+            "auc_event": 0.7679988297016735
+          }
+        }
+      },
+      "meta": {
+        "val_auc": 0.8268202971801978,
+        "params": {
+          "objective": "binary",
+          "verbosity": -1,
+          "n_estimators": 3000,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 500,
+          "subsample": 0.9651022309110887,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.7639814654603079,
+          "reg_lambda": 15.434397571179069,
+          "random_state": 0,
+          "n_jobs": 12
+        },
+        "best_iter": 902,
+        "top_gain": [
+          [
+            "state",
+            0.297423912846783
+          ],
+          [
+            "fico",
+            0.21111394218098442
+          ],
+          [
+            "ltv",
+            0.16728661040441853
+          ],
+          [
+            "orig_rate",
+            0.06596978668219568
+          ],
+          [
+            "term",
+            0.05790773288673275
+          ],
+          [
+            "cltv",
+            0.05011984616520651
+          ],
+          [
+            "n_borrowers",
+            0.03344009192742627
+          ],
+          [
+            "orig_upb",
+            0.032679536998504836
+          ],
+          [
+            "dti",
+            0.02551258901122991
+          ],
+          [
+            "purpose",
+            0.020557163928600446
+          ],
+          [
+            "mi_pct",
+            0.015036896683295352
+          ],
+          [
+            "occupancy",
+            0.006975764710778339
+          ]
+        ],
+        "n_features": 17
+      }
+    },
+    "gbm_summaries": {
+      "test": {
+        "auc_event": 0.8369928954997966,
+        "ks_event": 0.5070881247520447,
+        "rmse": 0.1409134799928101,
+        "mae": 0.05741042988486791,
+        "spearman": 0.2899934850454811,
+        "loss_captured_top_10pct": 0.4835468530654907,
+        "loss_captured_top_20pct": 0.6847310662269592,
+        "cap_auc": 0.8351911902427673,
+        "pred_total_over_actual": 1.300701793732857,
+        "decile_table": [
+          {
+            "decile": 1,
+            "pred_loss_rate": 0.21402809731520864,
+            "actual_loss_rate": 0.1686391979455948
+          },
+          {
+            "decile": 2,
+            "pred_loss_rate": 0.08648322749224706,
+            "actual_loss_rate": 0.06588047742843628
+          },
+          {
+            "decile": 3,
+            "pred_loss_rate": 0.046479209044032535,
+            "actual_loss_rate": 0.040672577917575836
+          },
+          {
+            "decile": 4,
+            "pred_loss_rate": 0.026766640007680344,
+            "actual_loss_rate": 0.02570323273539543
+          },
+          {
+            "decile": 5,
+            "pred_loss_rate": 0.01567700495344273,
+            "actual_loss_rate": 0.015056828036904335
+          },
+          {
+            "decile": 6,
+            "pred_loss_rate": 0.009014789827146336,
+            "actual_loss_rate": 0.009109931997954845
+          },
+          {
+            "decile": 7,
+            "pred_loss_rate": 0.004893896922600847,
+            "actual_loss_rate": 0.005029195919632912
+          },
+          {
+            "decile": 8,
+            "pred_loss_rate": 0.002330777832168527,
+            "actual_loss_rate": 0.0024275858886539936
+          },
+          {
+            "decile": 9,
+            "pred_loss_rate": 0.0008289372580856407,
+            "actual_loss_rate": 0.0007759902509860694
+          },
+          {
+            "decile": 10,
+            "pred_loss_rate": 0.00012524394837389602,
+            "actual_loss_rate": 0.00011181321315234527
+          }
+        ],
+        "by_quarter": {
+          "2007Q3": {
+            "n": 271261,
+            "actual_loss_pct_of_balance": 4.314559459686279,
+            "pred_loss_pct_of_balance": 4.354683711887253,
+            "auc_event": 0.8394479862201571
+          },
+          "2007Q4": {
+            "n": 341378,
+            "actual_loss_pct_of_balance": 4.880175590515137,
+            "pred_loss_pct_of_balance": 5.050726752905678,
+            "auc_event": 0.8366032997804377
+          },
+          "2008Q1": {
+            "n": 348500,
+            "actual_loss_pct_of_balance": 3.050180196762085,
+            "pred_loss_pct_of_balance": 3.2785720146636463,
+            "auc_event": 0.8468891876517186
+          },
+          "2008Q2": {
+            "n": 400162,
+            "actual_loss_pct_of_balance": 2.036008596420288,
+            "pred_loss_pct_of_balance": 2.8546794521777055,
+            "auc_event": 0.8396053610938843
+          },
+          "2008Q3": {
+            "n": 279777,
+            "actual_loss_pct_of_balance": 2.054140567779541,
+            "pred_loss_pct_of_balance": 4.137475855496814,
+            "auc_event": 0.8189932030284948
+          },
+          "2008Q4": {
+            "n": 264292,
+            "actual_loss_pct_of_balance": 1.293372392654419,
+            "pred_loss_pct_of_balance": 3.5592445836776823,
+            "auc_event": 0.8053142682234042
+          }
+        }
+      },
+      "meta": {
+        "val_auc": 0.8385729367085274,
+        "params": {
+          "objective": "binary",
+          "verbosity": -1,
+          "n_estimators": 3000,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 500,
+          "subsample": 0.9651022309110887,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.7639814654603079,
+          "reg_lambda": 15.434397571179069,
+          "random_state": 0,
+          "n_jobs": 12
+        },
+        "best_iter": 1125,
+        "top_gain": [
+          [
+            "state",
+            0.2834679717025497
+          ],
+          [
+            "fico",
+            0.18277702057246234
+          ],
+          [
+            "ltv",
+            0.128802912960908
+          ],
+          [
+            "upb_paydown_6m",
+            0.06878705478316921
+          ],
+          [
+            "cltv",
+            0.06520121096601937
+          ],
+          [
+            "orig_rate",
+            0.03800911411427984
+          ],
+          [
+            "upb_last",
+            0.03770095855124571
+          ],
+          [
+            "n_borrowers",
+            0.03001542360421903
+          ],
+          [
+            "orig_upb",
+            0.02917032512526644
+          ],
+          [
+            "dq_months_since_last",
+            0.02916435564855365
+          ],
+          [
+            "dti",
+            0.021033355058391885
+          ],
+          [
+            "purpose",
+            0.018493849898931398
+          ]
+        ],
+        "n_features": 34
+      }
+    },
+    "gbm_flat": {
+      "test": {
+        "auc_event": 0.8362246788354436,
+        "ks_event": 0.5060179829597473,
+        "rmse": 0.14098873853267085,
+        "mae": 0.057489607150538614,
+        "spearman": 0.2893343818525923,
+        "loss_captured_top_10pct": 0.48307451605796814,
+        "loss_captured_top_20pct": 0.6832278966903687,
+        "cap_auc": 0.8344950675964355,
+        "pred_total_over_actual": 1.3032222765677661,
+        "decile_table": [
+          {
+            "decile": 1,
+            "pred_loss_rate": 0.2142127115178284,
+            "actual_loss_rate": 0.16840603947639465
+          },
+          {
+            "decile": 2,
+            "pred_loss_rate": 0.08630138949290314,
+            "actual_loss_rate": 0.06576952338218689
+          },
+          {
+            "decile": 3,
+            "pred_loss_rate": 0.04643846139444355,
+            "actual_loss_rate": 0.04083625599741936
+          },
+          {
+            "decile": 4,
+            "pred_loss_rate": 0.026857736257399227,
+            "actual_loss_rate": 0.02555769681930542
+          },
+          {
+            "decile": 5,
+            "pred_loss_rate": 0.015809408411679646,
+            "actual_loss_rate": 0.015227597206830978
+          },
+          {
+            "decile": 6,
+            "pred_loss_rate": 0.009145862408399047,
+            "actual_loss_rate": 0.00911777839064598
+          },
+          {
+            "decile": 7,
+            "pred_loss_rate": 0.005002267853075119,
+            "actual_loss_rate": 0.005127427168190479
+          },
+          {
+            "decile": 8,
+            "pred_loss_rate": 0.002414874869333862,
+            "actual_loss_rate": 0.002482169773429632
+          },
+          {
+            "decile": 9,
+            "pred_loss_rate": 0.0008789153024684411,
+            "actual_loss_rate": 0.0007780925370752811
+          },
+          {
+            "decile": 10,
+            "pred_loss_rate": 0.00014044969585477003,
+            "actual_loss_rate": 0.00010425055370433256
+          }
+        ],
+        "by_quarter": {
+          "2007Q3": {
+            "n": 271261,
+            "actual_loss_pct_of_balance": 4.314559459686279,
+            "pred_loss_pct_of_balance": 4.361699987826247,
+            "auc_event": 0.8389671321135515
+          },
+          "2007Q4": {
+            "n": 341378,
+            "actual_loss_pct_of_balance": 4.880175590515137,
+            "pred_loss_pct_of_balance": 5.055394560425463,
+            "auc_event": 0.8360039636015018
+          },
+          "2008Q1": {
+            "n": 348500,
+            "actual_loss_pct_of_balance": 3.050180196762085,
+            "pred_loss_pct_of_balance": 3.2830741714679372,
+            "auc_event": 0.8461581191189254
+          },
+          "2008Q2": {
+            "n": 400162,
+            "actual_loss_pct_of_balance": 2.036008596420288,
+            "pred_loss_pct_of_balance": 2.862527454872324,
+            "auc_event": 0.8388581993160196
+          },
+          "2008Q3": {
+            "n": 279777,
+            "actual_loss_pct_of_balance": 2.054140567779541,
+            "pred_loss_pct_of_balance": 4.148822010740709,
+            "auc_event": 0.8177636061970902
+          },
+          "2008Q4": {
+            "n": 264292,
+            "actual_loss_pct_of_balance": 1.293372392654419,
+            "pred_loss_pct_of_balance": 3.5693474480184277,
+            "auc_event": 0.8038357303607117
+          }
+        }
+      },
+      "meta": {
+        "val_auc": 0.8380687069795851,
+        "params": {
+          "objective": "binary",
+          "verbosity": -1,
+          "n_estimators": 3000,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "min_child_samples": 500,
+          "subsample": 0.9651022309110887,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.7639814654603079,
+          "reg_lambda": 15.434397571179069,
+          "random_state": 0,
+          "n_jobs": 12
+        },
+        "best_iter": 1118,
+        "top_gain": [
+          [
+            "state",
+            0.28621700518392396
+          ],
+          [
+            "fico",
+            0.18692546755014428
+          ],
+          [
+            "ltv",
+            0.1467894677793818
+          ],
+          [
+            "m11_upb_ratio",
+            0.07317756876811918
+          ],
+          [
+            "orig_rate",
+            0.050625743081350524
+          ],
+          [
+            "cltv",
+            0.04686268886848856
+          ],
+          [
+            "n_borrowers",
+            0.029552285049808294
+          ],
+          [
+            "orig_upb",
+            0.029537382183931347
+          ],
+          [
+            "m11_delinq",
+            0.02771307181852721
+          ],
+          [
+            "dti",
+            0.021939074867813584
+          ],
+          [
+            "purpose",
+            0.01747445686486664
+          ],
+          [
+            "mi_pct",
+            0.011897805301134677
+          ]
+        ],
+        "n_features": 101
+      }
+    },
+    "seq_transformer": {
+      "test": {
+        "auc_event": 0.8361859917640686,
+        "ks_event": 0.5060544013977051,
+        "rmse": 0.14063714444637299,
+        "mae": 0.05545974150300026,
+        "spearman": 0.28898787904876566,
+        "loss_captured_top_10pct": 0.48208579421043396,
+        "loss_captured_top_20pct": 0.6841493844985962,
+        "cap_auc": 0.834404706954956,
+        "pred_total_over_actual": 1.1915658712387085,
+        "decile_table": [
+          {
+            "decile": 1,
+            "pred_loss_rate": 0.20249034464359283,
+            "actual_loss_rate": 0.16787321865558624
+          },
+          {
+            "decile": 2,
+            "pred_loss_rate": 0.07990743219852448,
+            "actual_loss_rate": 0.06655184924602509
+          },
+          {
+            "decile": 3,
+            "pred_loss_rate": 0.04215580224990845,
+            "actual_loss_rate": 0.040535684674978256
+          },
+          {
+            "decile": 4,
+            "pred_loss_rate": 0.023967845365405083,
+            "actual_loss_rate": 0.025423217564821243
+          },
+          {
+            "decile": 5,
+            "pred_loss_rate": 0.013906571082770824,
+            "actual_loss_rate": 0.015594825148582458
+          },
+          {
+            "decile": 6,
+            "pred_loss_rate": 0.007872572168707848,
+            "actual_loss_rate": 0.008986898697912693
+          },
+          {
+            "decile": 7,
+            "pred_loss_rate": 0.004135476425290108,
+            "actual_loss_rate": 0.005131666082888842
+          },
+          {
+            "decile": 8,
+            "pred_loss_rate": 0.0018547107465565205,
+            "actual_loss_rate": 0.0023017332423478365
+          },
+          {
+            "decile": 9,
+            "pred_loss_rate": 0.0005916044465266168,
+            "actual_loss_rate": 0.000893857330083847
+          },
+          {
+            "decile": 10,
+            "pred_loss_rate": 0.0001140268868766725,
+            "actual_loss_rate": 0.00011388866550987586
+          }
+        ],
+        "by_quarter": {
+          "2007Q3": {
+            "n": 271261,
+            "actual_loss_pct_of_balance": 4.314559459686279,
+            "pred_loss_pct_of_balance": 4.032121181488037,
+            "auc_event": 0.8388115167617798
+          },
+          "2007Q4": {
+            "n": 341378,
+            "actual_loss_pct_of_balance": 4.880175590515137,
+            "pred_loss_pct_of_balance": 4.661935806274414,
+            "auc_event": 0.8360437154769897
+          },
+          "2008Q1": {
+            "n": 348500,
+            "actual_loss_pct_of_balance": 3.050180196762085,
+            "pred_loss_pct_of_balance": 2.99328351020813,
+            "auc_event": 0.845724880695343
+          },
+          "2008Q2": {
+            "n": 400162,
+            "actual_loss_pct_of_balance": 2.036008596420288,
+            "pred_loss_pct_of_balance": 2.607937812805176,
+            "auc_event": 0.837963879108429
+          },
+          "2008Q3": {
+            "n": 279777,
+            "actual_loss_pct_of_balance": 2.054140567779541,
+            "pred_loss_pct_of_balance": 3.770751714706421,
+            "auc_event": 0.818357527256012
+          },
+          "2008Q4": {
+            "n": 264292,
+            "actual_loss_pct_of_balance": 1.293372392654419,
+            "pred_loss_pct_of_balance": 3.222411870956421,
+            "auc_event": 0.8046321272850037
+          }
+        }
+      },
+      "meta": {
+        "config": {
+          "d": 192,
+          "layers": 2,
+          "drop": 0.1,
+          "lr": 0.0018877319683578175,
+          "wd": 0.00035335053779641883,
+          "bs": 2048,
+          "sev_w": 1.0
+        },
+        "val_auc_seeds": [
+          0.8374747037887573,
+          0.8374224305152893,
+          0.837527871131897
+        ],
+        "trials": [
+          {
+            "trial": 0,
+            "val_auc": 0.8359611630439758,
+            "epochs": 7,
+            "d": 128,
+            "layers": 3,
+            "drop": 0.1,
+            "lr": 0.00041240857823617103,
+            "wd": 0.007013718664701574,
+            "bs": 4096,
+            "sev_w": 1.0
+          },
+          {
+            "trial": 1,
+            "val_auc": 0.8352177739143372,
+            "epochs": 9,
+            "d": 64,
+            "layers": 4,
+            "drop": 0.0,
+            "lr": 0.001452653634590138,
+            "wd": 0.00016888746193562834,
+            "bs": 4096,
+            "sev_w": 5.0
+          },
+          {
+            "trial": 2,
+            "val_auc": 0.8336090445518494,
+            "epochs": 10,
+            "d": 64,
+            "layers": 2,
+            "drop": 0.1,
+            "lr": 0.0008521472573974542,
+            "wd": 9.75427846123096e-05,
+            "bs": 4096,
+            "sev_w": 5.0
+          },
+          {
+            "trial": 3,
+            "val_auc": 0.8365439772605896,
+            "epochs": 9,
+            "d": 192,
+            "layers": 2,
+            "drop": 0.0,
+            "lr": 0.0007291188253794895,
+            "wd": 2.5242077263871858e-05,
+            "bs": 2048,
+            "sev_w": 5.0
+          },
+          {
+            "trial": 4,
+            "val_auc": 0.8360533714294434,
+            "epochs": 11,
+            "d": 192,
+            "layers": 2,
+            "drop": 0.1,
+            "lr": 0.001259771381326441,
+            "wd": 6.937871854265182e-05,
+            "bs": 2048,
+            "sev_w": 5.0
+          },
+          {
+            "trial": 5,
+            "val_auc": 0.8357878923416138,
+            "epochs": 11,
+            "d": 128,
+            "layers": 2,
+            "drop": 0.1,
+            "lr": 0.0018591984769218595,
+            "wd": 0.0014940661361120262,
+            "bs": 2048,
+            "sev_w": 5.0
+          },
+          {
+            "trial": 6,
+            "val_auc": 0.8374747037887573,
+            "epochs": 8,
+            "d": 192,
+            "layers": 2,
+            "drop": 0.1,
+            "lr": 0.0018877319683578175,
+            "wd": 0.00035335053779641883,
+            "bs": 2048,
+            "sev_w": 1.0
+          },
+          {
+            "trial": 7,
+            "val_auc": 0.8323627710342407,
+            "epochs": 11,
+            "d": 64,
+            "layers": 3,
+            "drop": 0.1,
+            "lr": 0.001322350218964354,
+            "wd": 0.0006902555434658417,
+            "bs": 4096,
+            "sev_w": 20.0
+          }
+        ],
+        "params": 654146
+      }
+    },
+    "blend_seq_gbm_summaries": {
+      "test": {
+        "auc_event": 0.8376028246818704,
+        "ks_event": 0.508301854133606,
+        "rmse": 0.14053723499005952,
+        "mae": 0.056424542627746904,
+        "spearman": 0.29034010406500016,
+        "loss_captured_top_10pct": 0.48506343364715576,
+        "loss_captured_top_20pct": 0.6861104965209961,
+        "cap_auc": 0.8356898427009583,
+        "pred_total_over_actual": 1.2461338077821493,
+        "decile_table": [
+          {
+            "decile": 1,
+            "pred_loss_rate": 0.2072620365221447,
+            "actual_loss_rate": 0.16910721361637115
+          },
+          {
+            "decile": 2,
+            "pred_loss_rate": 0.08329106476948878,
+            "actual_loss_rate": 0.06592928618192673
+          },
+          {
+            "decile": 3,
+            "pred_loss_rate": 0.044482531958994154,
+            "actual_loss_rate": 0.04072219878435135
+          },
+          {
+            "decile": 4,
+            "pred_loss_rate": 0.025556954006315774,
+            "actual_loss_rate": 0.025424189865589142
+          },
+          {
+            "decile": 5,
+            "pred_loss_rate": 0.014971435650336177,
+            "actual_loss_rate": 0.015085985884070396
+          },
+          {
+            "decile": 6,
+            "pred_loss_rate": 0.008589927130350328,
+            "actual_loss_rate": 0.008887835778295994
+          },
+          {
+            "decile": 7,
+            "pred_loss_rate": 0.004622683977431063,
+            "actual_loss_rate": 0.005053996574133635
+          },
+          {
+            "decile": 8,
+            "pred_loss_rate": 0.002161821630653671,
+            "actual_loss_rate": 0.0023169408086687326
+          },
+          {
+            "decile": 9,
+            "pred_loss_rate": 0.0007445797467913407,
+            "actual_loss_rate": 0.0007764238980598748
+          },
+          {
+            "decile": 10,
+            "pred_loss_rate": 0.00012907015886865918,
+            "actual_loss_rate": 0.00010275490785716102
+          }
+        ],
+        "by_quarter": {
+          "2007Q3": {
+            "n": 271261,
+            "actual_loss_pct_of_balance": 4.314559459686279,
+            "pred_loss_pct_of_balance": 4.1934023345301865,
+            "auc_event": 0.8402189497376732
+          },
+          "2007Q4": {
+            "n": 341378,
+            "actual_loss_pct_of_balance": 4.880175590515137,
+            "pred_loss_pct_of_balance": 4.856331225039095,
+            "auc_event": 0.837456837047248
+          },
+          "2008Q1": {
+            "n": 348500,
+            "actual_loss_pct_of_balance": 3.050180196762085,
+            "pred_loss_pct_of_balance": 3.1359276956324815,
+            "auc_event": 0.8473178679658975
+          },
+          "2008Q2": {
+            "n": 400162,
+            "actual_loss_pct_of_balance": 2.036008596420288,
+            "pred_loss_pct_of_balance": 2.7313087207952207,
+            "auc_event": 0.8397411741781763
+          },
+          "2008Q3": {
+            "n": 279777,
+            "actual_loss_pct_of_balance": 2.054140567779541,
+            "pred_loss_pct_of_balance": 3.9541138536793516,
+            "auc_event": 0.8197054201170311
+          },
+          "2008Q4": {
+            "n": 264292,
+            "actual_loss_pct_of_balance": 1.293372392654419,
+            "pred_loss_pct_of_balance": 3.390828289938745,
+            "auc_event": 0.805951467363865
+          }
+        }
+      }
+    }
+  },
+  "differences": {
+    "seq_minus_gbm_summaries": {
+      "auc_event": {
+        "diff": -0.000806903735728004,
+        "ci_low": -0.0009930510162045353,
+        "ci_high": -0.0005813342962115388
+      },
+      "loss_captured_top_10pct": {
+        "diff": -0.0014594197273254395,
+        "ci_low": -0.0029038399457931518,
+        "ci_high": 1.8659234046934894e-05
+      },
+      "rmse": {
+        "diff": -0.00027633554643710645,
+        "ci_low": -0.00033356645363255,
+        "ci_high": -0.00021711999236499887
+      }
+    },
+    "seq_minus_gbm_flat": {
+      "auc_event": {
+        "diff": -3.8687071374998716e-05,
+        "ci_low": -0.0002435811358708323,
+        "ci_high": 0.00018902104510633
+      },
+      "loss_captured_top_10pct": {
+        "diff": -0.0009892582893371582,
+        "ci_low": -0.0025576747953891753,
+        "ci_high": 0.0005124002695083613
+      },
+      "rmse": {
+        "diff": -0.00035159408629786837,
+        "ci_low": -0.0004077717452580322,
+        "ci_high": -0.00028158692195650594
+      }
+    },
+    "gbm_summaries_minus_gbm_static": {
+      "auc_event": {
+        "diff": 0.021862914862920357,
+        "ci_low": 0.021419723589776556,
+        "ci_high": 0.022247875421889225
+      },
+      "loss_captured_top_10pct": {
+        "diff": 0.06332361698150635,
+        "ci_low": 0.060764684528112414,
+        "ci_high": 0.06588354632258415
+      },
+      "rmse": {
+        "diff": -0.003123740256889773,
+        "ci_low": -0.0032456961767395112,
+        "ci_high": -0.002995343659447613
+      }
+    }
+  },
+  "minutes": 51.450454795360564
+}
